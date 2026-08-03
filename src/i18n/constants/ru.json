@@ -1,0 +1,15 @@
+{
+  "shared": {
+    "mail": "Почта",
+    "password": "Пароль",
+    "signUp": "Зарегистрироваться",
+    "signIn": "Войти",
+    "logoName": "DayBudget"
+  },
+  "registryPage": {
+    "createAccount": "Создайте аккаунт",
+    "subtitle": "Управляйте своими расходами каждый день",
+    "confirmPassword": "Подтверждение пароля",
+    "haveAccount": "Уже есть аккаунт?"
+  }
+}

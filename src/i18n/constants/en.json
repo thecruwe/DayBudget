@@ -1,0 +1,15 @@
+{
+  "shared": {
+    "mail": "",
+    "password": "",
+    "signUp": "",
+    "signIn": "",
+    "logoName": "DayBudget"
+  },
+  "registryPage": {
+    "createAccount": "",
+    "subtitle": "",
+    "confirmPassword": "",
+    "haveAccount": ""
+  }
+}

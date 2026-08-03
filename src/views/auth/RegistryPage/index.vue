@@ -1,19 +1,158 @@
 <template>
-  <div class="register-page">
-    <h1>Регистрация</h1>
-    <p>Скоро здесь будет форма регистрации</p>
+  <div class="registry-page">
+    <div class="registry-page__header">
+      <div class="registry-page__header-logo">
+        <span>{{ tt('shared.logoName') }}</span>
+      </div>
+    </div>
+
+    <h1>{{ tt('registryPage.createAccount') }}</h1>
+    <span>{{ tt('registryPage.subtitle') }}</span>
+
+    <div class="registry-page__container">
+      <div class="registry-page__container-item">
+        <span>{{ tt('shared.mail') }}</span>
+
+        <InputText
+          v-model="formData.email"
+          type="text"
+          name="email"
+        />
+      </div>
+
+      <div class="registry-page__container-item">
+        <span>{{ tt('shared.password') }}</span>
+
+        <IconField>
+          <Password
+            v-model="formData.password"
+            placeholder="Введите пароль"
+            :feedback="false"
+            toggleMask
+          />
+        </IconField>
+      </div>
+
+      <div class="registry-page__container-item">
+        <span>{{ tt('registryPage.confirmPassword') }}</span>
+
+        <IconField>
+          <Password
+            v-model="formData.confirmPassword"
+            placeholder="Повторите пароль"
+            :feedback="false"
+            toggleMask
+          />
+        </IconField>
+      </div>
+
+      <div class="registry-page__container-footer">
+        <Button
+          :label="tt('shared.signUp')"
+          :loading="isLoading"
+          @click="handleAccountCreate"
+        />
+      </div>
+    </div>
+
+    <div class="registry-page__footer">
+      <span>{{ tt('registryPage.haveAccount') }}</span> <router-link to="/login">{{ tt('shared.signIn') }}</router-link>
+    </div>
+
+    <Toast />
   </div>
 </template>
 
+
 <script setup lang="ts">
-// Здесь будет логика регистрации
+
+import tt from '@/i18n/utils/translateText.ts';
+import InputText from 'primevue/inputtext';
+import IconField from 'primevue/iconfield';
+import Password from 'primevue/password';
+import Button from 'primevue/button';
+import Toast from 'primevue/toast';
+import { computed, reactive, ref } from "vue";
+import { useToast } from 'primevue/usetoast';
+import router from "@/router";
+
+defineOptions({ name: 'RegistryPage' });
+
+const toast = useToast();
+
+const isLoading = ref<boolean>(false);
+
+const formData = reactive({
+  email: '',
+  password: '',
+  confirmPassword: '',
+})
+
+const emailError = computed(() => {
+  if (!formData.email) return 'Email is required';
+
+  return '';
+});
+
+const passwordError = computed(() => {
+  if (!formData.password) return 'Password is required';
+  if (formData.password.length < 6) return 'Password must be at least 6 characters';
+
+  return '';
+});
+
+const confirmPasswordError = computed(() => {
+  if (!formData.confirmPassword) return 'Approve your password';
+  if (formData.confirmPassword !== formData.password) return 'Passwords must match';
+
+  return '';
+});
+
+
+const isValid = computed(() => !emailError.value && !passwordError.value && !confirmPasswordError.value);
+
+const handleAccountCreate = () => {
+  if (!isValid.value) {
+    const errors = []
+    if (emailError.value) errors.push(emailError.value)
+    if (passwordError.value) errors.push(passwordError.value)
+    if (confirmPasswordError.value) errors.push(confirmPasswordError.value)
+
+    toast.add({
+      severity: 'warn',
+      summary: 'Заполните форму',
+      detail: errors.join('. '),
+      life: 5000
+    })
+
+    return
+  }
+
+  try {
+    toast.add({
+      severity: 'success',
+      summary: "Успешно!",
+      detail: "Аккаунт создан. Добро пожаловать в DayBudget!",
+      life: 3000,
+    })
+
+    router.push('/dashboard');
+  } catch (error) {
+    const errorMessage = error instanceof Error
+      ? error.message
+      : "Не удалось зарегистрироваться";
+
+    toast.add({
+      severity: 'error',
+      summary: "Ошибка",
+      detail: errorMessage,
+      life: 5000,
+    })
+  } finally {
+    isLoading.value = false;
+  }
+};
+
 </script>
 
-<style scoped>
-.register-page {
-  max-width: 400px;
-  margin: 100px auto;
-  padding: 20px;
-  text-align: center;
-}
-</style>
+<style lang="scss" src="./styles.scss" />

@@ -15,8 +15,8 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-        path: '/register',
-        name: 'Register',
+        path: '/registry',
+        name: 'Registry',
         component: () => import('../views/auth/RegistryPage/index.vue'),
         meta: {
             requiresGuest: true
