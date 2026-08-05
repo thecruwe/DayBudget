@@ -74,11 +74,13 @@ import Button from 'primevue/button';
 import Toast from 'primevue/toast';
 import { computed, reactive, ref } from "vue";
 import { useToast } from 'primevue/usetoast';
+import { useAuthStore } from '@/stores/modules/auth';
 import router from "@/router";
 
 defineOptions({ name: 'RegistryPage' });
 
 const toast = useToast();
+const authStore = useAuthStore();
 
 const isLoading = ref<boolean>(false);
 
@@ -127,6 +129,8 @@ const handleAccountCreate = () => {
 
     return
   }
+
+  isLoading.value = true;
 
   try {
     toast.add({
