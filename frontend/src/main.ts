@@ -4,7 +4,7 @@ import App from './App.vue'
 import PrimeVue from 'primevue/config';
 import ToastService from 'primevue/toastservice'
 import { i18n } from '@/i18n';
-import { dayBudgetPreset } from '@/styles/primeVuePreset';
+import { dayBudgetPreset } from '@/styles/primeVuePreset.ts';
 import Router from "./router";
 import { createPinia } from 'pinia'
 

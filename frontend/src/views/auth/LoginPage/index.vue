@@ -1,16 +1,16 @@
 <template>
-  <div class="registry-page">
-    <div class="registry-page__header">
-      <div class="registry-page__header-logo">
+  <div class="login-page">
+    <div class="login-page__header">
+      <div class="login-page__header-logo">
         <span>{{ tt('shared.logoName') }}</span>
       </div>
     </div>
 
-    <h1>{{ tt('registryPage.createAccount') }}</h1>
-    <span>{{ tt('registryPage.subtitle') }}</span>
+    <h1>{{ tt('loginPage.logInToAccount') }}</h1>
+    <span>{{ tt('loginPage.subtitle') }}</span>
 
-    <div class="registry-page__container">
-      <div class="registry-page__container-item">
+    <div class="login-page__container">
+      <div class="login-page__container-item">
         <span>{{ tt('shared.mail') }}</span>
 
         <InputText
@@ -20,7 +20,7 @@
         />
       </div>
 
-      <div class="registry-page__container-item">
+      <div class="login-page__container-item">
         <span>{{ tt('shared.password') }}</span>
 
         <IconField>
@@ -33,30 +33,17 @@
         </IconField>
       </div>
 
-      <div class="registry-page__container-item">
-        <span>{{ tt('registryPage.confirmPassword') }}</span>
-
-        <IconField>
-          <Password
-            v-model="formData.confirmPassword"
-            placeholder="Повторите пароль"
-            :feedback="false"
-            toggleMask
-          />
-        </IconField>
-      </div>
-
-      <div class="registry-page__container-footer">
+      <div class="login-page__container-footer">
         <Button
-          :label="tt('shared.signUp')"
+          :label="tt('shared.signIn')"
           :loading="isLoading"
           @click="handleAccountCreate"
         />
       </div>
     </div>
 
-    <div class="registry-page__footer">
-      <span>{{ tt('registryPage.haveAccount') }}</span> <router-link to="/login">{{ tt('shared.signIn') }}</router-link>
+    <div class="login-page__footer">
+      <span>{{ tt('loginPage.noAccount') }}</span> <router-link to="/registry">{{ tt('shared.signUp') }}</router-link>
     </div>
 
     <Toast />
@@ -75,17 +62,18 @@ import Toast from 'primevue/toast';
 import { computed, reactive, ref } from "vue";
 import { useToast } from 'primevue/usetoast';
 import router from "@/router";
+import { useAuthStore } from '@/stores/modules/auth';
 
-defineOptions({ name: 'RegistryPage' });
+defineOptions({ name: 'LoginPage' });
 
 const toast = useToast();
+const authStore = useAuthStore();
 
 const isLoading = ref<boolean>(false);
 
 const formData = reactive({
   email: '',
   password: '',
-  confirmPassword: '',
 })
 
 const emailError = computed(() => {
@@ -101,22 +89,13 @@ const passwordError = computed(() => {
   return '';
 });
 
-const confirmPasswordError = computed(() => {
-  if (!formData.confirmPassword) return 'Approve your password';
-  if (formData.confirmPassword !== formData.password) return 'Passwords must match';
+const isValid = computed(() => !emailError.value && !passwordError.value);
 
-  return '';
-});
-
-
-const isValid = computed(() => !emailError.value && !passwordError.value && !confirmPasswordError.value);
-
-const handleAccountCreate = () => {
+const handleAccountCreate = async () => {
   if (!isValid.value) {
     const errors = []
     if (emailError.value) errors.push(emailError.value)
     if (passwordError.value) errors.push(passwordError.value)
-    if (confirmPasswordError.value) errors.push(confirmPasswordError.value)
 
     toast.add({
       severity: 'warn',
@@ -128,11 +107,15 @@ const handleAccountCreate = () => {
     return
   }
 
+  isLoading.value = true;
+
   try {
+    await authStore.login(formData.email, formData.password)
+
     toast.add({
       severity: 'success',
       summary: "Успешно!",
-      detail: "Аккаунт создан. Добро пожаловать в DayBudget!",
+      detail: "Вход выполнен. Добро пожаловать в DayBudget!",
       life: 3000,
     })
 
@@ -140,7 +123,7 @@ const handleAccountCreate = () => {
   } catch (error) {
     const errorMessage = error instanceof Error
       ? error.message
-      : "Не удалось зарегистрироваться";
+      : "Не удалось войти";
 
     toast.add({
       severity: 'error',
@@ -155,4 +138,4 @@ const handleAccountCreate = () => {
 
 </script>
 
-<style lang="scss" src="./styles.scss" />
+<style lang="scss" src="styles.scss" />

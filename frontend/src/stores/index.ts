@@ -1,5 +1,5 @@
 import { createPinia } from 'pinia'
-import { useAuthStore } from '@/stores/modules/auth/index.ts'
+import { useAuthStore } from '@/stores/modules/auth'
 
 export { useAuthStore }
 

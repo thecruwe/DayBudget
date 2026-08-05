@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
-import type {User} from "@/stores/modules/auth/types.ts";
-import {computed, ref} from "vue";
+import type { User } from "./types.ts";
+import { computed, ref } from "vue";
 
 export const useAuthStore = defineStore('DB_AUTH', () => {
     const user = ref<User | null>(null);
@@ -20,7 +20,7 @@ export const useAuthStore = defineStore('DB_AUTH', () => {
         return user.value?.email || ''
     })
 
-    const login = async (email: string): Promise<void> => {
+    const login = async (email: string, password: string): Promise<void> => {
         loading.value = true
         error.value = null
 
@@ -29,7 +29,11 @@ export const useAuthStore = defineStore('DB_AUTH', () => {
             const response = await new Promise<{ user: User; token: string }>((resolve) => {
                 setTimeout(() => {
                     resolve({
-                        user: { id: '1', email, name: 'Пользователь' },
+                        user: {
+                          id: '1',
+                          email,
+                          name: 'Пользователь',
+                        },
                         token: 'fake-jwt-token'
                     })
                 }, 1000)
@@ -46,7 +50,7 @@ export const useAuthStore = defineStore('DB_AUTH', () => {
         }
     }
 
-    const register = async (email: string, name: string): Promise<void> => {
+    const register = async (email: string, password: string, name: string): Promise<void> => {
         loading.value = true
         error.value = null
 
