@@ -138,4 +138,4 @@ const handleAccountCreate = async () => {
 
 </script>
 
-<style lang="scss" src="styles.scss" />
+<style lang="scss" src="./styles.scss" />

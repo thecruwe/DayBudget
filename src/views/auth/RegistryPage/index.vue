@@ -159,4 +159,4 @@ const handleAccountCreate = () => {
 
 </script>
 
-<style lang="scss" src="styles.scss" />
+<style lang="scss" src="./styles.scss" />
