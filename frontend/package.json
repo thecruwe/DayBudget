@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "build": "vue-tsc -b && vite build",
-    "preview": "vite preview",
-    "serve": "vite"
+    "build": "../node_modules/.bin/vue-tsc -b && vite build",
+    "preview": "../node_modules/.bin/vite preview",
+    "serve": "../node_modules/.bin/vite"
   },
   "dependencies": {
     "@primeicons/vue": "^8.0.0",
