@@ -18,6 +18,7 @@ export default defineConfig([
     },
     rules: {
       "@stylistic/object-curly-spacing": ["error", "always"],
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
     },
   },
 ]);
