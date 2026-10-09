@@ -15,6 +15,9 @@ app
     .use(PrimeVue, {
       theme: {
         preset: dayBudgetPreset,
+        options: {
+          darkModeSelector: false,
+        },
     }
     })
     .use(Router)

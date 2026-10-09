@@ -1,15 +1,27 @@
 {
   "shared": {
     "mail": "",
+    "email": "",
     "password": "",
+    "create": "",
     "signUp": "",
     "signIn": "",
-    "logoName": "DayBudget"
+    "logoName": "Day Budget",
+    "dailyLimitCaption": "",
+    "tagline": "",
+    "copyright": ""
   },
   "registryPage": {
     "createAccount": "",
     "subtitle": "",
     "confirmPassword": "",
     "haveAccount": ""
+  },
+  "loginPage": {
+    "logInToAccount": "",
+    "title": "",
+    "subtitle": "",
+    "noAccount": "",
+    "forgotPassword": ""
   }
 }

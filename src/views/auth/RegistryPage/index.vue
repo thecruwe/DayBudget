@@ -28,7 +28,7 @@
             v-model="formData.password"
             placeholder="Введите пароль"
             :feedback="false"
-            toggleMask
+            toggle-mask
           />
         </IconField>
       </div>
@@ -41,7 +41,7 @@
             v-model="formData.confirmPassword"
             placeholder="Повторите пароль"
             :feedback="false"
-            toggleMask
+            toggle-mask
           />
         </IconField>
       </div>
@@ -56,10 +56,10 @@
     </div>
 
     <div class="registry-page__footer">
-      <span>{{ tt('registryPage.haveAccount') }}</span> <router-link to="/login">{{ tt('shared.signIn') }}</router-link>
+      <span>{{ tt('registryPage.haveAccount') }}</span> <router-link to="/login">
+        {{ tt('shared.signIn') }}
+      </router-link>
     </div>
-
-    <Toast />
   </div>
 </template>
 
@@ -71,7 +71,6 @@ import InputText from 'primevue/inputtext';
 import IconField from 'primevue/iconfield';
 import Password from 'primevue/password';
 import Button from 'primevue/button';
-import Toast from 'primevue/toast';
 import { computed, reactive, ref } from "vue";
 import { useToast } from 'primevue/usetoast';
 import { useAuthStore } from '@/stores/modules/auth';

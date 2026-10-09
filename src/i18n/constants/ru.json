@@ -1,10 +1,15 @@
 {
   "shared": {
     "mail": "Почта",
+    "email": "Email",
     "password": "Пароль",
+    "create": "Создать",
     "signUp": "Зарегистрироваться",
     "signIn": "Войти",
-    "logoName": "DayBudget"
+    "logoName": "Day Budget",
+    "dailyLimitCaption": "ВАШ ЛИМИТ — КАЖДЫЙ ДЕНЬ",
+    "tagline": "Ясность в тратах. Спокойствие в деньгах.",
+    "copyright": "© DAY BUDGET"
   },
   "registryPage": {
     "createAccount": "Создайте аккаунт",
@@ -14,7 +19,9 @@
   },
   "loginPage": {
     "logInToAccount": "Войдите в аккаунт",
-    "subtitle": "Доступ к вашим финансам",
-    "noAccount": "Нет аккаунта?"
+    "title": "С возвращением",
+    "subtitle": "Войдите, чтобы продолжить вести бюджет",
+    "noAccount": "Нет аккаунта?",
+    "forgotPassword": "Забыли пароль?"
   }
 }
