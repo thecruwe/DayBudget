@@ -1,39 +1,172 @@
 .login-page {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: white;
+  height: 100%;
 
-  &__header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-
-    &-logo {
-      padding: 10px;
-    }
+  &__copyright {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--p-panel-copyright);
   }
 
-  &__container {
+  &__tagline {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--p-panel-tagline);
+    max-width: 30ch;
+  }
+
+  &__left-side {
     display: flex;
     flex-direction: column;
-    border: 1px solid black;
-    border-radius: 15px;
-    gap: 10px;
-    padding: 20px;
-    margin-top: 30px;
+    justify-content: space-between;
+    flex: 1 1 50%;
+    background: var(--p-panel-background);
+    color: var(--p-panel-color);
+    gap: 28px;
+    padding: 40px;
 
-    &-item {
+    @media (max-width: 720px) {
+      padding: 28px;
+    }
+
+    &-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.01em;
+    }
+
+    &-gauge {
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 18px;
+
+      &-icon {
+        color: var(--p-gauge-accent);
+      }
+
+      &-details {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+      }
+
+      &-value {
+        font-size: 32px;
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        text-align: center;
+
+        @media (max-width: 720px) {
+          font-size: 26px;
+        }
+      }
+
+      &-caption {
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-size: 12px;
+        letter-spacing: 0.03em;
+        color: var(--p-panel-muted-color);
+        text-align: center;
+        margin-top: 4px;
+      }
     }
 
     &-footer {
       display: flex;
-      justify-content: center;
-      padding-top: 15px;
+      flex-direction: column;
+      gap: 18px;
+    }
+  }
+
+  &__right-side {
+    flex: 1 1 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 44px;
+
+    &-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    &-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      &-row {
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+
+    &-field-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--p-surface-900);
+    }
+
+    &-forgot-password {
+      font-size: 12.5px;
+      color: var(--p-primary-color);
+      cursor: pointer;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    &-subtitle {
+      color: var(--p-text-muted-color);
+    }
+
+    @media (max-width: 720px) {
+      padding: 24px;
+    }
+
+    &-title {
+      margin: 0 0 6px;
+    }
+  }
+
+  &__submit-button {
+    height: 46px;
+  }
+
+  &__email-input {
+    height: 46px;
+  }
+
+  &__password-input {
+    height: 46px;
+  }
+
+  &__footer-link {
+    display: flex;
+    justify-content: center;
+    font-size: 13.5px;
+    color: var(--p-text-muted-color);
+
+    &-action {
+      color: var(--p-primary-color);
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--p-primary-hover-color);
+        text-decoration: underline;
+      }
     }
   }
 }
