@@ -112,7 +112,7 @@ const confirmPasswordError = computed(() => {
 
 const isValid = computed(() => !emailError.value && !passwordError.value && !confirmPasswordError.value);
 
-const handleAccountCreate = () => {
+const handleAccountCreate = async () => {
   if (!isValid.value) {
     const errors = []
     if (emailError.value) errors.push(emailError.value)
@@ -132,6 +132,8 @@ const handleAccountCreate = () => {
   isLoading.value = true;
 
   try {
+    await authStore.register(formData.email, formData.password, formData.email);
+
     toast.add({
       severity: 'success',
       summary: "Успешно!",
