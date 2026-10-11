@@ -1,10 +1,10 @@
 {
   "shared": {
     "mail": "Почта",
+    "name": "Имя",
     "email": "Email",
     "password": "Пароль",
     "create": "Создать",
-    "signUp": "Зарегистрироваться",
     "signIn": "Войти",
     "logoName": "Day Budget",
     "dailyLimitCaption": "ВАШ ЛИМИТ — КАЖДЫЙ ДЕНЬ",
@@ -13,8 +13,7 @@
   },
   "registryPage": {
     "createAccount": "Создайте аккаунт",
-    "subtitle": "Управляйте своими расходами каждый день",
-    "confirmPassword": "Подтверждение пароля",
+    "subtitle": "Начните вести бюджет за пару минут",
     "haveAccount": "Уже есть аккаунт?"
   },
   "loginPage": {

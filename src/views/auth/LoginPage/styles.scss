@@ -2,96 +2,14 @@
   display: flex;
   height: 100%;
 
-  &__copyright {
-    font-family: 'IBM Plex Mono', ui-monospace, monospace;
-    font-size: 11px;
-    color: var(--p-panel-copyright);
-  }
-
-  &__tagline {
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--p-panel-tagline);
-    max-width: 30ch;
-  }
-
-  &__left-side {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex: 1 1 50%;
-    background: var(--p-panel-background);
-    color: var(--p-panel-color);
-    gap: 28px;
-    padding: 40px;
-
-    @media (max-width: 720px) {
-      padding: 28px;
-    }
-
-    &-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: 0.01em;
-    }
-
-    &-gauge {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-
-      &-icon {
-        color: var(--p-gauge-accent);
-      }
-
-      &-details {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 2px;
-      }
-
-      &-value {
-        font-size: 32px;
-        font-family: 'IBM Plex Mono', ui-monospace, monospace;
-        font-variant-numeric: tabular-nums;
-        font-weight: 600;
-        text-align: center;
-
-        @media (max-width: 720px) {
-          font-size: 26px;
-        }
-      }
-
-      &-caption {
-        font-family: 'IBM Plex Mono', ui-monospace, monospace;
-        font-size: 12px;
-        letter-spacing: 0.03em;
-        color: var(--p-panel-muted-color);
-        text-align: center;
-        margin-top: 4px;
-      }
-    }
-
-    &-footer {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-  }
-
-  &__right-side {
+  &__form {
     flex: 1 1 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 44px;
 
-    &-form {
+    &-inner {
       display: flex;
       flex-direction: column;
       gap: 24px;
@@ -140,14 +58,8 @@
     }
   }
 
-  &__submit-button {
-    height: 46px;
-  }
-
-  &__email-input {
-    height: 46px;
-  }
-
+  &__submit-button,
+  &__email-input,
   &__password-input {
     height: 46px;
   }

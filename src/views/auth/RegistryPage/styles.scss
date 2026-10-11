@@ -1,39 +1,85 @@
 .registry-page {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: white;
+  height: 100%;
 
-  &__header {
+  &__form {
+    flex: 1 1 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
+    padding: 44px;
 
-    &-logo {
-      padding: 10px;
+    &-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    &-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      &-row {
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+
+    &-field-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--p-surface-900);
+    }
+
+    &-forgot-password {
+      font-size: 12.5px;
+      color: var(--p-primary-color);
+      cursor: pointer;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    &-subtitle {
+      color: var(--p-text-muted-color);
+    }
+
+    @media (max-width: 720px) {
+      padding: 24px;
+    }
+
+    &-title {
+      margin: 0 0 6px;
     }
   }
 
-  &__container {
+  &__submit-button,
+  &__name-input,
+  &__email-input,
+  &__password-input {
+    height: 46px;
+  }
+
+  &__footer-link {
     display: flex;
-    flex-direction: column;
-    border: 1px solid black;
-    border-radius: 15px;
-    gap: 10px;
-    padding: 20px;
-    margin-top: 30px;
+    justify-content: center;
+    font-size: 13.5px;
+    color: var(--p-text-muted-color);
 
-    &-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+    &-action {
+      color: var(--p-primary-color);
+      font-weight: 600;
+      text-decoration: none;
 
-    &-footer {
-      display: flex;
-      justify-content: center;
-      padding-top: 15px;
+      &:hover {
+        color: var(--p-primary-hover-color);
+        text-decoration: underline;
+      }
     }
   }
 }

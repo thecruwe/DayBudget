@@ -1,39 +1,20 @@
 <template>
   <div class="login-page">
-    <div class="login-page__left-side">
-      <div class="login-page__left-side-logo">
-        <LogoMark />
-        <span>{{ tt('shared.logoName') }}</span>
-      </div>
+    <AuthBrandPanel />
 
-      <div class="login-page__left-side-gauge">
-        <DailyScaleGauge class="login-page__left-side-gauge-icon" />
-
-        <div class="login-page__left-side-gauge-details">
-          <span class="login-page__left-side-gauge-value">1 240 ₽</span>
-          <span class="login-page__left-side-gauge-caption">{{ tt('shared.dailyLimitCaption') }}</span>
-        </div>
-      </div>
-
-      <div class="login-page__left-side-footer">
-        <span class="login-page__tagline">{{ tt('shared.tagline') }}</span>
-        <span class="login-page__copyright">{{ tt('shared.copyright') }}</span>
-      </div>
-    </div>
-
-    <div class="login-page__right-side">
-      <div class="login-page__right-side-form">
-        <div class="login-page__right-side-header">
-          <h2 class="login-page__right-side-title">
+    <div class="login-page__form">
+      <div class="login-page__form-inner">
+        <div class="login-page__form-header">
+          <h2 class="login-page__form-title">
             {{ tt('loginPage.title') }}
           </h2>
-          <span class="login-page__right-side-subtitle">
+          <span class="login-page__form-subtitle">
             {{ tt('loginPage.subtitle') }}
           </span>
         </div>
 
-        <div class="login-page__right-side-field">
-          <span class="login-page__right-side-field-label">{{ tt('shared.email') }}</span>
+        <div class="login-page__form-field">
+          <span class="login-page__form-field-label">{{ tt('shared.email') }}</span>
 
           <InputText
             v-model="formData.email"
@@ -45,12 +26,12 @@
           />
         </div>
 
-        <div class="login-page__right-side-field">
-          <div class="login-page__right-side-field-row">
-            <span class="login-page__right-side-field-label">{{ tt('shared.password') }}</span>
+        <div class="login-page__form-field">
+          <div class="login-page__form-field-row">
+            <span class="login-page__form-field-label">{{ tt('shared.password') }}</span>
 
             <!--     TODO: Реализовать тут логику после задачи по восстановлению пароля       -->
-            <a class="login-page__right-side-forgot-password">{{ tt('loginPage.forgotPassword') }}</a>
+            <a class="login-page__form-forgot-password">{{ tt('loginPage.forgotPassword') }}</a>
           </div>
 
           <IconField>
@@ -96,8 +77,7 @@ import InputText from 'primevue/inputtext';
 import IconField from 'primevue/iconfield';
 import Password from 'primevue/password';
 import Button from 'primevue/button';
-import LogoMark from '@/assets/logo-mark.svg';
-import DailyScaleGauge from '@/assets/daily-scale-gauge.svg';
+import AuthBrandPanel from "@/views/auth/components/AuthBrandPanel/index.vue";
 import { computed, reactive, ref } from "vue";
 import { useToast } from 'primevue/usetoast';
 import router from "@/router";
