@@ -2,9 +2,9 @@
   "shared": {
     "mail": "",
     "email": "",
+    "name": "",
     "password": "",
     "create": "",
-    "signUp": "",
     "signIn": "",
     "logoName": "Day Budget",
     "dailyLimitCaption": "",
@@ -14,7 +14,6 @@
   "registryPage": {
     "createAccount": "",
     "subtitle": "",
-    "confirmPassword": "",
     "haveAccount": ""
   },
   "loginPage": {

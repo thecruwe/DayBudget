@@ -1,64 +1,78 @@
 <template>
   <div class="registry-page">
-    <div class="registry-page__header">
-      <div class="registry-page__header-logo">
-        <span>{{ tt('shared.logoName') }}</span>
-      </div>
-    </div>
+    <AuthBrandPanel />
 
-    <h1>{{ tt('registryPage.createAccount') }}</h1>
-    <span>{{ tt('registryPage.subtitle') }}</span>
+    <div class="registry-page__form">
+      <div class="registry-page__form-inner">
+        <div class="registry-page__form-header">
+          <h2 class="registry-page__form-title">
+            {{ tt('registryPage.createAccount') }}
+          </h2>
+          <span class="registry-page__form-subtitle">
+            {{ tt('registryPage.subtitle') }}
+          </span>
+        </div>
 
-    <div class="registry-page__container">
-      <div class="registry-page__container-item">
-        <span>{{ tt('shared.mail') }}</span>
+        <div class="registry-page__form-field">
+          <span class="registry-page__form-field-label">{{ tt('shared.name') }}</span>
 
-        <InputText
-          v-model="formData.email"
-          type="text"
-          name="email"
-        />
-      </div>
-
-      <div class="registry-page__container-item">
-        <span>{{ tt('shared.password') }}</span>
-
-        <IconField>
-          <Password
-            v-model="formData.password"
-            placeholder="Введите пароль"
-            :feedback="false"
-            toggle-mask
+          <InputText
+            v-model="formData.name"
+            class="registry-page__name-input"
+            type="text"
+            name="name"
+            size="large"
+            placeholder="Иван Иванов"
           />
-        </IconField>
-      </div>
+        </div>
 
-      <div class="registry-page__container-item">
-        <span>{{ tt('registryPage.confirmPassword') }}</span>
+        <div class="registry-page__form-field">
+          <span class="registry-page__form-field-label">{{ tt('shared.email') }}</span>
 
-        <IconField>
-          <Password
-            v-model="formData.confirmPassword"
-            placeholder="Повторите пароль"
-            :feedback="false"
-            toggle-mask
+          <InputText
+            v-model="formData.email"
+            class="registry-page__email-input"
+            type="text"
+            name="email"
+            size="large"
+            placeholder="you@example.com"
           />
-        </IconField>
-      </div>
+        </div>
 
-      <div class="registry-page__container-footer">
+        <div class="registry-page__form-field">
+          <span class="registry-page__form-field-label">{{ tt('shared.password') }}</span>
+
+          <IconField>
+            <Password
+              v-model="formData.password"
+              class="registry-page__password-input"
+              placeholder="**********"
+              :feedback="false"
+              size="large"
+              toggle-mask
+              fluid
+            />
+          </IconField>
+        </div>
+
         <Button
-          :label="tt('shared.signUp')"
+          class="registry-page__submit-button"
+          :label="tt('registryPage.createAccount')"
           :loading="isLoading"
+          size="large"
           @click="handleAccountCreate"
         />
-      </div>
-    </div>
 
-    <div class="registry-page__footer">
-      <span>{{ tt('registryPage.haveAccount') }}</span> <router-link to="/login">
-        {{ tt('shared.signIn') }}
-      </router-link>
+        <div class="registry-page__footer-link">
+          <span>{{ tt('registryPage.haveAccount') }}</span>&nbsp;
+          <router-link
+            to="/login"
+            class="registry-page__footer-link-action"
+          >
+            {{ tt('shared.signIn') }}
+          </router-link>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -75,6 +89,7 @@ import { computed, reactive, ref } from "vue";
 import { useToast } from 'primevue/usetoast';
 import { useAuthStore } from '@/stores/modules/auth';
 import router from "@/router";
+import AuthBrandPanel from "@/views/auth/components/AuthBrandPanel/index.vue";
 
 defineOptions({ name: 'RegistryPage' });
 
@@ -84,10 +99,16 @@ const authStore = useAuthStore();
 const isLoading = ref<boolean>(false);
 
 const formData = reactive({
+  name: '',
   email: '',
   password: '',
-  confirmPassword: '',
 })
+
+const nameError = computed(() => {
+  if (!formData.name) return 'Name is required';
+
+  return '';
+});
 
 const emailError = computed(() => {
   if (!formData.email) return 'Email is required';
@@ -102,22 +123,14 @@ const passwordError = computed(() => {
   return '';
 });
 
-const confirmPasswordError = computed(() => {
-  if (!formData.confirmPassword) return 'Approve your password';
-  if (formData.confirmPassword !== formData.password) return 'Passwords must match';
-
-  return '';
-});
-
-
-const isValid = computed(() => !emailError.value && !passwordError.value && !confirmPasswordError.value);
+const isValid = computed(() => !nameError.value && !emailError.value && !passwordError.value);
 
 const handleAccountCreate = async () => {
   if (!isValid.value) {
     const errors = []
+    if (nameError.value) errors.push(nameError.value)
     if (emailError.value) errors.push(emailError.value)
     if (passwordError.value) errors.push(passwordError.value)
-    if (confirmPasswordError.value) errors.push(confirmPasswordError.value)
 
     toast.add({
       severity: 'warn',
@@ -132,7 +145,11 @@ const handleAccountCreate = async () => {
   isLoading.value = true;
 
   try {
-    await authStore.register(formData.email, formData.password, formData.email);
+    await authStore.register({
+      name: formData.name,
+      email: formData.email,
+      password: formData.password,
+    });
 
     toast.add({
       severity: 'success',

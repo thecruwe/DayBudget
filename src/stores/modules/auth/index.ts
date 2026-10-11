@@ -50,7 +50,15 @@ export const useAuthStore = defineStore('DB_AUTH', () => {
         }
     }
 
-    const register = async (email: string, _password: string, name: string): Promise<void> => {
+    const register = async ({
+      name,
+      email,
+      password: _password,
+    }:{
+      name: string,
+      email: string,
+      password: string,
+  }): Promise<void> => {
         loading.value = true
         error.value = null
 
