@@ -9,7 +9,10 @@
     "logoName": "Day Budget",
     "dailyLimitCaption": "",
     "tagline": "",
-    "copyright": ""
+    "copyright": "",
+    "ready": "",
+    "next": "",
+    "back": ""
   },
   "registryPage": {
     "createAccount": "",
@@ -22,5 +25,11 @@
     "subtitle": "",
     "noAccount": "",
     "forgotPassword": ""
+  },
+  "OnboardingView": {
+    "goalStep": {
+      "title": "",
+      "subtitle": ""
+    }
   }
 }

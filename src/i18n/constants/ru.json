@@ -9,7 +9,10 @@
     "logoName": "Day Budget",
     "dailyLimitCaption": "ВАШ ЛИМИТ — КАЖДЫЙ ДЕНЬ",
     "tagline": "Ясность в тратах. Спокойствие в деньгах.",
-    "copyright": "© DAY BUDGET"
+    "copyright": "© DAY BUDGET",
+    "ready": "Готово",
+    "next": "Далее",
+    "back": "Назад"
   },
   "registryPage": {
     "createAccount": "Создайте аккаунт",
@@ -22,5 +25,11 @@
     "subtitle": "Войдите, чтобы продолжить вести бюджет",
     "noAccount": "Нет аккаунта?",
     "forgotPassword": "Забыли пароль?"
+  },
+  "OnboardingView": {
+    "goalStep": {
+      "title": "Какая у вас цель?",
+      "subtitle": "Можно выбрать несколько - это невзаимосвязанные вещи"
+    }
   }
 }

@@ -1,0 +1,49 @@
+.onboarding-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    padding: 16px clamp(20px, 5vw, 48px) 0;
+  }
+
+  &__logo {
+    display: flex;
+    gap: 8px;
+
+    &-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    max-width: 440px;
+    width: 100%;
+    gap: 22px;
+  }
+
+  &__footer {
+    display: flex;
+    padding-top: 22px;
+    max-width: 440px;
+    width: 100%;
+    gap: 10px;
+  }
+
+  &__next-button {
+    flex: 1 1 0;
+    height: 46px;
+  }
+
+  &__back-button {
+    flex: 1 1 0;
+  }
+}
