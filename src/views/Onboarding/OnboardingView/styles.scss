@@ -2,6 +2,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 20px;
+  height: 100%;
 
   &__header {
     display: flex;
@@ -9,6 +11,7 @@
     gap: 16px;
     width: 100%;
     padding: 16px clamp(20px, 5vw, 48px) 0;
+    flex-shrink: 0;
   }
 
   &__logo {
@@ -22,19 +25,18 @@
   }
 
   &__content {
-    flex: 1 1 auto;
+    margin-top: auto;
     display: flex;
     flex-direction: column;
-    //margin-top: 20px;
     max-width: 440px;
     width: 100%;
-    gap: 22px;
+    gap: 20px;
     min-height: 0;
   }
 
   &__footer {
+    margin-bottom: auto;
     display: flex;
-    padding-top: 22px;
     max-width: 440px;
     width: 100%;
     gap: 10px;
