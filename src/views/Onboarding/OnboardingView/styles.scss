@@ -22,12 +22,14 @@
   }
 
   &__content {
+    flex: 1 1 auto;
     display: flex;
     flex-direction: column;
-    margin-top: 20px;
+    //margin-top: 20px;
     max-width: 440px;
     width: 100%;
     gap: 22px;
+    min-height: 0;
   }
 
   &__footer {
@@ -38,12 +40,28 @@
     gap: 10px;
   }
 
-  &__next-button {
+  &__next-button.p-button {
     flex: 1 1 0;
     height: 46px;
+
+    &:not(:disabled):hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      opacity: 0.92;
+    }
   }
 
-  &__back-button {
+  &__back-button.p-button {
+    background: none;
+    border-color: var(--border);
+    color: var(--ink);
     flex: 1 1 0;
+    height: 46px;
+
+    &:not(:disabled):hover {
+      background: var(--accent-soft);
+      border-color: var(--border);
+      color: var(--ink);
+    }
   }
 }
