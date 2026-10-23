@@ -18,7 +18,7 @@
 
       <component
         :is="steps[currentStep - 1]"
-        @data-change="handleDataChange"
+        v-model:goals="formData.goals"
       />
     </div>
 
@@ -52,7 +52,11 @@ import ExpensesStep from "@/views/Onboarding/OnboardingView/components/ExpensesS
 import CustomExpensesStep from "@/views/Onboarding/OnboardingView/components/CustomExpensesStep/index.vue";
 import DebtsStep from "@/views/Onboarding/OnboardingView/components/DebtsStep/index.vue";
 import LeftoverStep from "@/views/Onboarding/OnboardingView/components/LeftoverStep/index.vue";
-import { computed, ref } from "vue";
+import {
+  computed,
+  ref,
+  reactive,
+} from "vue";
 import router from "@/router";
 
 defineOptions({ name: 'OnboardingView' })
@@ -83,19 +87,15 @@ const handleBackClick = () => {
   }
 };
 
-const handleDataChange = () => {
-  // TODO: Заиспользовать formData после реализации страниц шагов
-};
-
-// const formData = reactive({
-//   goals: [] as string[],
-//   income: 0,
-//   raise: null as { month: string; amount: number } | null,
-//   presetExpenses: [...],
-//   customExpenses: [] as { name: string; amount: number }[],
-//   debts: [] as { name: string; total: number; monthlyPayment: number }[],
-//   leftover: 0,
-// });
+const formData = reactive({
+  goals: [] as string[],
+  // income: 0,
+  // raise: null as { month: string; amount: number } | null,
+  // presetExpenses: [],
+  // customExpenses: [] as { name: string; amount: number }[],
+  // debts: [] as { name: string; total: number; monthlyPayment: number }[],
+  // leftover: 0,
+});
 
 </script>
 
