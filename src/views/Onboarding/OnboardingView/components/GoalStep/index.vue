@@ -2,10 +2,10 @@
   <div class="goal-step">
     <div class="goal-step__header">
       <h2 class="goal-step__title">
-        {{ tt('OnboardingView.goalStep.title') }}
+        {{ tt('onboardingView.goalStep.title') }}
       </h2>
 
-      <span class="goal-step__subtitle">{{ tt('OnboardingView.goalStep.subtitle') }}</span>
+      <span class="goal-step__subtitle">{{ tt('onboardingView.goalStep.subtitle') }}</span>
     </div>
 
     <div class="goal-step__content">
@@ -41,15 +41,15 @@ const emit = defineEmits<{ 'update:goals': [value: string[]] }>();
 
 const options = computed(() => [
   {
-    label: tt('OnboardingView.goalStep.accumulate'),
+    label: tt('onboardingView.goalStep.accumulate'),
     value: "accumulate",
   },
   {
-    label: tt('OnboardingView.goalStep.payOffDebts'),
+    label: tt('onboardingView.goalStep.payOffDebts'),
     value: "payOffDebts",
   },
   {
-    label: tt('OnboardingView.goalStep.whereMoneyGoes'),
+    label: tt('onboardingView.goalStep.whereMoneyGoes'),
     value: "whereMoneyGoes",
   },
 ]);

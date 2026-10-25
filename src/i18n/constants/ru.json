@@ -12,7 +12,8 @@
     "copyright": "© DAY BUDGET",
     "ready": "Готово",
     "next": "Далее",
-    "back": "Назад"
+    "back": "Назад",
+    "income": "Доход"
   },
   "registryPage": {
     "createAccount": "Создайте аккаунт",
@@ -26,10 +27,20 @@
     "noAccount": "Нет аккаунта?",
     "forgotPassword": "Забыли пароль?"
   },
-  "OnboardingView": {
+  "onboardingView": {
     "goalStep": {
       "title": "Какая у вас цель?",
-      "subtitle": "Можно выбрать несколько - это невзаимосвязанные вещи"
+      "subtitle": "Можно выбрать несколько - это невзаимосвязанные вещи",
+      "accumulate": "Накопить",
+      "payOffDebts": "Закрыть долги",
+      "whereMoneyGoes": "Понять, куда уходят деньги"
+    },
+    "incomeStep": {
+      "subtitle": "Средняя сумма, которая приходит в месяц.",
+      "monthlyIncome": "Доход в месяц, ₽",
+      "raiseExpected": "Ожидается повышение?",
+      "whichMonth": "С какого месяца",
+      "newIncome": "Новый доход, ₽"
     }
   }
 }
