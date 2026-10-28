@@ -19,6 +19,8 @@
       <component
         :is="steps[currentStep - 1]"
         v-model:goals="formData.goals"
+        v-model:track-mode="formData.trackMode"
+        v-model:preset-expenses="formData.presetExpenses"
       />
     </div>
 
@@ -52,12 +54,9 @@ import ExpensesStep from "@/views/Onboarding/OnboardingView/components/ExpensesS
 import CustomExpensesStep from "@/views/Onboarding/OnboardingView/components/CustomExpensesStep/index.vue";
 import DebtsStep from "@/views/Onboarding/OnboardingView/components/DebtsStep/index.vue";
 import LeftoverStep from "@/views/Onboarding/OnboardingView/components/LeftoverStep/index.vue";
-import {
-  computed,
-  ref,
-  reactive,
-} from "vue";
+import { computed, ref } from "vue";
 import router from "@/router";
+import { useOnboardingForm } from "@/views/Onboarding/OnboardingView/application/useOnboardingForm.ts";
 
 defineOptions({ name: 'OnboardingView' })
 
@@ -87,15 +86,7 @@ const handleBackClick = () => {
   }
 };
 
-const formData = reactive({
-  goals: [] as string[],
-  // income: 0,
-  // raise: null as { month: string; amount: number } | null,
-  // presetExpenses: [],
-  // customExpenses: [] as { name: string; amount: number }[],
-  // debts: [] as { name: string; total: number; monthlyPayment: number }[],
-  // leftover: 0,
-});
+const { formData } = useOnboardingForm();
 
 </script>
 
