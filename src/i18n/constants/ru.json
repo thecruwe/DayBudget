@@ -14,7 +14,9 @@
     "next": "Далее",
     "back": "Назад",
     "income": "Доход",
-    "necessarily": "Обязательно"
+    "necessarily": "Обязательно",
+    "nameOfExpense": "Название расхода",
+    "addExpense": "Добавить расход"
   },
   "registryPage": {
     "createAccount": "Создайте аккаунт",
@@ -57,6 +59,11 @@
         "communication": "Связь и интернет",
         "subscriptions": "Подписки"
       }
+    },
+    "customExpensesStep": {
+      "title": "Другие обязательные расходы",
+      "subtitle": "То, чего нет в списке выше, но платить обязательно каждый месяц.",
+      "emptyNote": "Пока ничего не добавлено — и это нормально."
     }
   }
 }

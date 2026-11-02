@@ -1,8 +1,8 @@
 {
   "shared": {
     "mail": "",
-    "email": "",
     "name": "",
+    "email": "",
     "password": "",
     "create": "",
     "signIn": "",
@@ -12,7 +12,11 @@
     "copyright": "",
     "ready": "",
     "next": "",
-    "back": ""
+    "back": "",
+    "income": "",
+    "necessarily": "",
+    "nameOfExpense": "",
+    "addExpense": ""
   },
   "registryPage": {
     "createAccount": "",
@@ -26,10 +30,40 @@
     "noAccount": "",
     "forgotPassword": ""
   },
-  "OnboardingView": {
+  "onboardingView": {
     "goalStep": {
       "title": "",
-      "subtitle": ""
+      "subtitle": "",
+      "accumulate": "",
+      "payOffDebts": "",
+      "whereMoneyGoes": ""
+    },
+    "incomeStep": {
+      "subtitle": "",
+      "monthlyIncome": "",
+      "raiseExpected": "",
+      "whichMonth": "",
+      "newIncome": ""
+    },
+    "expensesStep": {
+      "title": "",
+      "subtitle": "",
+      "know": "",
+      "observe": "",
+      "observeText": "",
+      "categories": {
+        "housing": "",
+        "utilities": "",
+        "groceries": "",
+        "transport": "",
+        "communication": "",
+        "subscriptions": ""
+      }
+    },
+    "customExpensesStep": {
+      "title": "",
+      "subtitle": "",
+      "emptyNote": ""
     }
   }
 }
