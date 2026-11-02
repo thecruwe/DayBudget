@@ -22,6 +22,7 @@
         v-model:track-mode="formData.trackMode"
         v-model:preset-expenses="formData.presetExpenses"
         v-model:custom-expenses="formData.customExpenses"
+        v-model:debts="formData.debts"
       />
     </div>
 

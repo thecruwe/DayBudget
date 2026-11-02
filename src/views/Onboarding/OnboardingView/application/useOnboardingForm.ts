@@ -1,6 +1,7 @@
 import { reactive } from "vue";
 import { ETrackMode, TPresetExpense } from "@/views/Onboarding/OnboardingView/components/ExpensesStep/domain/types.ts";
 import { TCustomExpense } from "@/views/Onboarding/OnboardingView/components/CustomExpensesStep/domain/types.ts";
+import { TDebts } from "@/views/Onboarding/OnboardingView/components/DebtsStep/domain/types.ts";
 
 export const useOnboardingForm = () => {
   const formData = reactive({
@@ -10,7 +11,7 @@ export const useOnboardingForm = () => {
     trackMode: ETrackMode.know,
     presetExpenses: [] as TPresetExpense[],
     customExpenses: [] as TCustomExpense[],
-    // debts: [] as { name: string; total: number; monthlyPayment: number }[],
+    debts: [] as TDebts[],
     // leftover: 0,
   });
 

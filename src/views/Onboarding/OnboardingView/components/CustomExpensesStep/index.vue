@@ -40,7 +40,7 @@
 
           <button
             class="custom-expenses-step__expense-button"
-            @click="handleCustomExpenseStepDelete(customExpense.id)"
+            @click="handleCustomExpenseDelete(customExpense.id)"
           >
             <CloseIconSvg />
           </button>
@@ -49,7 +49,7 @@
 
       <button
         class="custom-expenses-step__add-button"
-        @click="handleCustomExpenseStepAdd"
+        @click="handleCustomExpenseAdd"
       >
         + {{ tt('shared.addExpense') }}
       </button>
@@ -74,8 +74,8 @@ const props = defineProps<TCustomExpensesStepProps>();
 const emit = defineEmits<TCustomExpensesStepEmits>();
 
 const {
-  handleCustomExpenseStepAdd,
-  handleCustomExpenseStepDelete,
+  handleCustomExpenseAdd,
+  handleCustomExpenseDelete,
   handleExpenseLabelChange,
   handleExpenseValueChange,
   getCustomExpenseLabel,

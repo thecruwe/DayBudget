@@ -19,11 +19,11 @@ export const useView = (props: TCustomExpensesStepProps, emit: TCustomExpensesSt
     : customExpense,
   );
 
-  const handleCustomExpenseStepAdd = (): void => {
+  const handleCustomExpenseAdd = (): void => {
     emit('update:customExpenses', [...props.customExpenses, createCustomExpense()]);
   };
 
-  const handleCustomExpenseStepDelete = (id: string): void => {
+  const handleCustomExpenseDelete = (id: string): void => {
     emit('update:customExpenses', props.customExpenses.filter((customExpense) => customExpense.id !== id));
   };
 
@@ -31,8 +31,8 @@ export const useView = (props: TCustomExpensesStepProps, emit: TCustomExpensesSt
     emit('update:customExpenses', updateCustomExpense(id, { label: expenseLabel || '' }));
   };
 
-  const handleExpenseValueChange = (expenseValue: number, id: string): void => {
-    emit('update:customExpenses', updateCustomExpense(id, { value: expenseValue }));
+  const handleExpenseValueChange = (expenseValue: number | null, id: string): void => {
+    emit('update:customExpenses', updateCustomExpense(id, { value: expenseValue || 0 }));
   };
 
   const getCustomExpenseLabel = (id: string) => findCustomExpense(id)?.label;
@@ -40,8 +40,8 @@ export const useView = (props: TCustomExpensesStepProps, emit: TCustomExpensesSt
   const getCustomExpenseValue = (id: string) => findCustomExpense(id)?.value;
 
   return {
-    handleCustomExpenseStepAdd,
-    handleCustomExpenseStepDelete,
+    handleCustomExpenseAdd,
+    handleCustomExpenseDelete,
     handleExpenseLabelChange,
     handleExpenseValueChange,
     getCustomExpenseLabel,

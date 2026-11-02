@@ -3,6 +3,12 @@
   flex-direction: column;
   gap: 18px;
 
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
   &__title {
     font-size: 21px;
     margin: 0 0 4px;

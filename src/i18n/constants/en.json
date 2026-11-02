@@ -16,7 +16,9 @@
     "income": "",
     "necessarily": "",
     "nameOfExpense": "",
-    "addExpense": ""
+    "addExpense": "",
+    "addDebt": "",
+    "nameOfDebt": ""
   },
   "registryPage": {
     "createAccount": "",
@@ -64,6 +66,13 @@
       "title": "",
       "subtitle": "",
       "emptyNote": ""
+    },
+    "debtsStep": {
+      "title": "",
+      "subtitle": "",
+      "emptyNote": "",
+      "totalAmount": "",
+      "monthlyPayment": ""
     }
   }
 }
