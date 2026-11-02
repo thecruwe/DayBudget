@@ -1,24 +1,24 @@
 <template>
-  <div class="registry-page">
+  <div class="registry-view">
     <AuthBrandPanel />
 
-    <div class="registry-page__form">
-      <div class="registry-page__form-inner">
-        <div class="registry-page__form-header">
-          <h2 class="registry-page__form-title">
+    <div class="registry-view__form">
+      <div class="registry-view__form-inner">
+        <div class="registry-view__form-header">
+          <h2 class="registry-view__form-title">
             {{ tt('registryPage.createAccount') }}
           </h2>
-          <span class="registry-page__form-subtitle">
+          <span class="registry-view__form-subtitle">
             {{ tt('registryPage.subtitle') }}
           </span>
         </div>
 
-        <div class="registry-page__form-field">
-          <span class="registry-page__form-field-label">{{ tt('shared.name') }}</span>
+        <div class="registry-view__form-field">
+          <span class="registry-view__form-field-label">{{ tt('shared.name') }}</span>
 
           <InputText
             v-model="formData.name"
-            class="registry-page__name-input"
+            class="registry-view__name-input"
             type="text"
             name="name"
             size="large"
@@ -26,12 +26,12 @@
           />
         </div>
 
-        <div class="registry-page__form-field">
-          <span class="registry-page__form-field-label">{{ tt('shared.email') }}</span>
+        <div class="registry-view__form-field">
+          <span class="registry-view__form-field-label">{{ tt('shared.email') }}</span>
 
           <InputText
             v-model="formData.email"
-            class="registry-page__email-input"
+            class="registry-view__email-input"
             type="text"
             name="email"
             size="large"
@@ -39,13 +39,13 @@
           />
         </div>
 
-        <div class="registry-page__form-field">
-          <span class="registry-page__form-field-label">{{ tt('shared.password') }}</span>
+        <div class="registry-view__form-field">
+          <span class="registry-view__form-field-label">{{ tt('shared.password') }}</span>
 
           <IconField>
             <Password
               v-model="formData.password"
-              class="registry-page__password-input"
+              class="registry-view__password-input"
               placeholder="**********"
               :feedback="false"
               size="large"
@@ -56,18 +56,18 @@
         </div>
 
         <Button
-          class="registry-page__submit-button"
+          class="registry-view__submit-button"
           :label="tt('registryPage.createAccount')"
           :loading="isLoading"
           size="large"
           @click="handleAccountCreate"
         />
 
-        <div class="registry-page__footer-link">
+        <div class="registry-view__footer-link">
           <span>{{ tt('registryPage.haveAccount') }}</span>&nbsp;
           <router-link
             to="/login"
-            class="registry-page__footer-link-action"
+            class="registry-view__footer-link-action"
           >
             {{ tt('shared.signIn') }}
           </router-link>
@@ -89,9 +89,9 @@ import { computed, reactive, ref } from "vue";
 import { useToast } from 'primevue/usetoast';
 import { useAuthStore } from '@/stores/modules/auth';
 import router from "@/router";
-import AuthBrandPanel from "@/views/auth/components/AuthBrandPanel/index.vue";
+import AuthBrandPanel from "@/views/Auth/components/AuthBrandPanel/index.vue";
 
-defineOptions({ name: 'RegistryPage' });
+defineOptions({ name: 'RegistryView' });
 
 const toast = useToast();
 const authStore = useAuthStore();
@@ -158,7 +158,7 @@ const handleAccountCreate = async () => {
       life: 3000,
     })
 
-    router.push('/dashboard');
+    router.push('/Dashboard');
   } catch (error) {
     const errorMessage = error instanceof Error
       ? error.message

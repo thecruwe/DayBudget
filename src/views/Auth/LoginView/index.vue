@@ -1,24 +1,24 @@
 <template>
-  <div class="login-page">
+  <div class="login-view">
     <AuthBrandPanel />
 
-    <div class="login-page__form">
-      <div class="login-page__form-inner">
-        <div class="login-page__form-header">
-          <h2 class="login-page__form-title">
+    <div class="login-view__form">
+      <div class="login-view__form-inner">
+        <div class="login-view__form-header">
+          <h2 class="login-view__form-title">
             {{ tt('loginPage.title') }}
           </h2>
-          <span class="login-page__form-subtitle">
+          <span class="login-view__form-subtitle">
             {{ tt('loginPage.subtitle') }}
           </span>
         </div>
 
-        <div class="login-page__form-field">
-          <span class="login-page__form-field-label">{{ tt('shared.email') }}</span>
+        <div class="login-view__form-field">
+          <span class="login-view__form-field-label">{{ tt('shared.email') }}</span>
 
           <InputText
             v-model="formData.email"
-            class="login-page__email-input"
+            class="login-view__email-input"
             type="text"
             name="email"
             size="large"
@@ -26,18 +26,18 @@
           />
         </div>
 
-        <div class="login-page__form-field">
-          <div class="login-page__form-field-row">
-            <span class="login-page__form-field-label">{{ tt('shared.password') }}</span>
+        <div class="login-view__form-field">
+          <div class="login-view__form-field-row">
+            <span class="login-view__form-field-label">{{ tt('shared.password') }}</span>
 
             <!--     TODO: Реализовать тут логику после задачи по восстановлению пароля       -->
-            <a class="login-page__form-forgot-password">{{ tt('loginPage.forgotPassword') }}</a>
+            <a class="login-view__form-forgot-password">{{ tt('loginPage.forgotPassword') }}</a>
           </div>
 
           <IconField>
             <Password
               v-model="formData.password"
-              class="login-page__password-input"
+              class="login-view__password-input"
               placeholder="**********"
               :feedback="false"
               size="large"
@@ -48,18 +48,18 @@
         </div>
 
         <Button
-          class="login-page__submit-button"
+          class="login-view__submit-button"
           :label="tt('shared.signIn')"
           :loading="isLoading"
           size="large"
           @click="handleAccountCreate"
         />
 
-        <div class="login-page__footer-link">
+        <div class="login-view__footer-link">
           <span>{{ tt('loginPage.noAccount') }}</span>&nbsp;
           <router-link
             to="/registry"
-            class="login-page__footer-link-action"
+            class="login-view__footer-link-action"
           >
             {{ tt('shared.create') }}
           </router-link>
@@ -77,13 +77,13 @@ import InputText from 'primevue/inputtext';
 import IconField from 'primevue/iconfield';
 import Password from 'primevue/password';
 import Button from 'primevue/button';
-import AuthBrandPanel from "@/views/auth/components/AuthBrandPanel/index.vue";
 import { computed, reactive, ref } from "vue";
 import { useToast } from 'primevue/usetoast';
 import router from "@/router";
 import { useAuthStore } from '@/stores/modules/auth';
+import AuthBrandPanel from "@/views/Auth/components/AuthBrandPanel/index.vue";
 
-defineOptions({ name: 'LoginPage' });
+defineOptions({ name: 'LoginView' });
 
 const toast = useToast();
 const authStore = useAuthStore();
@@ -138,7 +138,7 @@ const handleAccountCreate = async () => {
       life: 3000,
     })
 
-    router.push('/dashboard');
+    await router.push({ name: 'Onboarding' });
   } catch (error) {
     const errorMessage = error instanceof Error
       ? error.message
