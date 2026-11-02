@@ -1,0 +1,33 @@
+.estimate-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: #12241D;
+  color: #EAF2EC;
+  border-radius: 12px;
+  padding: 14px 18px;
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    color: #A9CBB9;
+    text-transform: uppercase;
+  }
+
+  &__empty-note {
+    color: #6E8A78;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  &__icon {
+    color: #4D7A64;
+  }
+}

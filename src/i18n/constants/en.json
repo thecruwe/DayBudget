@@ -33,6 +33,10 @@
     "forgotPassword": ""
   },
   "onboardingView": {
+    "estimateBanner": {
+      "title": "",
+      "emptyNote": ""
+    },
     "goalStep": {
       "title": "",
       "subtitle": "",
