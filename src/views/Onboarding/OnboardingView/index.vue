@@ -19,6 +19,7 @@
       <component
         :is="steps[currentStep - 1]"
         v-model:goals="formData.goals"
+        v-model:income="formData.income"
         v-model:track-mode="formData.trackMode"
         v-model:preset-expenses="formData.presetExpenses"
         v-model:custom-expenses="formData.customExpenses"
