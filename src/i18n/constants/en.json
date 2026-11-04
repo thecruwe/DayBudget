@@ -77,6 +77,11 @@
       "emptyNote": "",
       "totalAmount": "",
       "monthlyPayment": ""
+    },
+    "leftoverStep": {
+      "title": "",
+      "subtitle": "",
+      "defaultRemainder": ""
     }
   }
 }

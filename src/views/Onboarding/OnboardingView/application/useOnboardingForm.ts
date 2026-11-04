@@ -18,7 +18,7 @@ export const useOnboardingForm = () => {
     presetExpenses: [] as TPresetExpense[],
     customExpenses: [] as TCustomExpense[],
     debts: [] as TDebts[],
-    // leftover: 0,
+    leftover: null as number | null,
   });
 
   return {

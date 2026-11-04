@@ -24,6 +24,7 @@
         v-model:preset-expenses="formData.presetExpenses"
         v-model:custom-expenses="formData.customExpenses"
         v-model:debts="formData.debts"
+        v-model:leftover="formData.leftover"
       />
     </div>
 
