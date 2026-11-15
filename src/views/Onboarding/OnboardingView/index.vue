@@ -72,7 +72,7 @@ const isLastStep = computed(() => currentStep.value === totalSteps);
 const nextButtonLabel = computed(() => isLastStep.value ? tt('shared.ready') : tt('shared.next'));
 
 const handleFinish = () => {
-  router.push({ name: 'Dashboard' });
+  router.push({ name: 'OnboardingSuccess' });
 };
 
 const handleNextClick = () => {

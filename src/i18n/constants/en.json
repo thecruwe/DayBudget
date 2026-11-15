@@ -82,6 +82,11 @@
       "title": "",
       "subtitle": "",
       "defaultRemainder": ""
+    },
+    "onboardingSuccessView": {
+      "dataCollected": "",
+      "successText": "",
+      "goToScaleOfDay": ""
     }
   }
 }

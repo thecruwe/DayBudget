@@ -30,15 +30,23 @@ const routes: RouteRecordRaw[] = [
             requiresAuth: true  // требует авторизации
         }
     },
-  {
+    {
         path: '/onboarding',
         name: 'Onboarding',
         component: () => import('@/views/Onboarding/OnboardingView/index.vue'),
         meta: {
-          requiresGuest: true  // требует авторизации
-        //   TODO: Временно requiresGuest
+            requiresGuest: true  // требует авторизации
+          //   TODO: Временно requiresGuest
         }
-    },
+      },
+    {
+        path: '/onboarding/success',
+        name: 'OnboardingSuccess',
+        component: () => import('@/views/Onboarding/OnboardingSuccessView/index.vue'),
+        meta: {
+          requiresGuest: true,
+        } // как у /onboarding
+    }
     // ... другие защищенные маршруты
 ]
 
