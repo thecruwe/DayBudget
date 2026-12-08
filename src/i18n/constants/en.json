@@ -1,15 +1,24 @@
 {
   "shared": {
     "mail": "",
-    "email": "",
     "name": "",
+    "email": "",
     "password": "",
     "create": "",
     "signIn": "",
     "logoName": "Day Budget",
     "dailyLimitCaption": "",
     "tagline": "",
-    "copyright": ""
+    "copyright": "",
+    "ready": "",
+    "next": "",
+    "back": "",
+    "income": "",
+    "necessarily": "",
+    "nameOfExpense": "",
+    "addExpense": "",
+    "addDebt": "",
+    "nameOfDebt": ""
   },
   "registryPage": {
     "createAccount": "",
@@ -22,5 +31,62 @@
     "subtitle": "",
     "noAccount": "",
     "forgotPassword": ""
+  },
+  "onboardingView": {
+    "estimateBanner": {
+      "title": "",
+      "emptyNote": ""
+    },
+    "goalStep": {
+      "title": "",
+      "subtitle": "",
+      "accumulate": "",
+      "payOffDebts": "",
+      "whereMoneyGoes": ""
+    },
+    "incomeStep": {
+      "subtitle": "",
+      "monthlyIncome": "",
+      "raiseExpected": "",
+      "whichMonth": "",
+      "newIncome": ""
+    },
+    "expensesStep": {
+      "title": "",
+      "subtitle": "",
+      "know": "",
+      "observe": "",
+      "observeText": "",
+      "categories": {
+        "housing": "",
+        "utilities": "",
+        "groceries": "",
+        "transport": "",
+        "communication": "",
+        "subscriptions": ""
+      }
+    },
+    "customExpensesStep": {
+      "title": "",
+      "subtitle": "",
+      "emptyNote": ""
+    },
+    "debtsStep": {
+      "title": "",
+      "subtitle": "",
+      "emptyNote": "",
+      "totalAmount": "",
+      "monthlyPayment": ""
+    },
+    "leftoverStep": {
+      "title": "",
+      "subtitle": "",
+      "defaultRemainder": ""
+    },
+    "onboardingSuccessView": {
+      "dataCollected": "",
+      "successText": "",
+      "goToScaleOfDay": ""
+    }
   }
 }

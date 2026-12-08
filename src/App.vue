@@ -17,6 +17,6 @@ import Toast from 'primevue/toast';
   height: 100vh;
   min-height: 0;
   flex-direction: column;
-  background: #FAFAFA;
+  background: var(--bg);
 }
 </style>

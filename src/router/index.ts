@@ -9,7 +9,7 @@ const routes: RouteRecordRaw[] = [
     {
         path: '/login',
         name: 'Login',
-        component: () => import('../views/auth/LoginPage/index.vue'),
+        component: () => import('@/views/Auth/LoginView/index.vue'),
         meta: {
             requiresGuest: true  // только для неавторизованных
         }
@@ -17,7 +17,7 @@ const routes: RouteRecordRaw[] = [
     {
         path: '/registry',
         name: 'Registry',
-        component: () => import('../views/auth/RegistryPage/index.vue'),
+        component: () => import('@/views/Auth/RegistryView/index.vue'),
         meta: {
             requiresGuest: true
         }
@@ -25,11 +25,28 @@ const routes: RouteRecordRaw[] = [
     {
         path: '/dashboard',
         name: 'Dashboard',
-        component: () => import('../views/dashboard/index.vue'),
+        component: () => import('@/views/Dashboard/DashboardView/index.vue'),
         meta: {
             requiresAuth: true  // требует авторизации
         }
     },
+    {
+        path: '/onboarding',
+        name: 'Onboarding',
+        component: () => import('@/views/Onboarding/OnboardingView/index.vue'),
+        meta: {
+            requiresGuest: true  // требует авторизации
+          //   TODO: Временно requiresGuest
+        }
+      },
+    {
+        path: '/onboarding/success',
+        name: 'OnboardingSuccess',
+        component: () => import('@/views/Onboarding/OnboardingSuccessView/index.vue'),
+        meta: {
+          requiresGuest: true,
+        } // как у /onboarding
+    }
     // ... другие защищенные маршруты
 ]
 
