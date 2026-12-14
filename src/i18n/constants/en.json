@@ -88,5 +88,14 @@
       "successText": "",
       "goToScaleOfDay": ""
     }
+  },
+  "apiErrors": {
+  "emailTaken": "",
+  "invalidCredentials": "",
+  "tooManyRequests": "",
+  "wrongPassword": "",
+  "budgetNotFound": "",
+  "network": "",
+  "unknown": ""
   }
 }
